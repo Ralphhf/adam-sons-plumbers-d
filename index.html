@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adam & Sons Plumbers | Somerset's Emergency Plumbers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #f97316;
+            --bg: #f4f4f5;
+            --text: #000000;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+
+        .grid-section {
+            border: 3px solid var(--text);
+            border-top: none;
+        }
+
+        .grid-section:first-of-type {
+            border-top: 3px solid var(--text);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1599463698367-11cb72775b67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBwbHVtYmVyJTIwd29ya2luZyUyMG1vZGVybnxlbnwwfDB8fHwxNzY0OTAyNzk2fDA&ixlib=rb-4.1.0&q=80&w=1080') center/cover;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, rgba(249, 115, 22, 0.95) 0%, rgba(0, 0, 0, 0.8) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--white);
+            color: var(--text);
+            padding: 1rem 2rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: 3px solid var(--text);
+            transform: rotate(-2deg);
+            margin-bottom: 2rem;
+            width: fit-content;
+            box-shadow: 6px 6px 0 var(--text);
+        }
+
+        .hero-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: clamp(3rem, 8vw, 8rem);
+            line-height: 0.9;
+            color: var(--white);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            padding: 1.2rem 2.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 3px solid var(--text);
+            background: var(--accent);
+            color: var(--white);
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: all 0.1s ease;
+            box-shadow: 4px 4px 0 var(--text);
+        }
+
+        .cta-btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--text);
+        }
+
+        .cta-btn.secondary {
+            background: var(--white);
+            color: var(--text);
+        }
+
+        .hero-right {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-stats {
+            background: var(--white);
+            border: 3px solid var(--text);
+            padding: 2rem;
+            box-shadow: 8px 8px 0 var(--text);
+            transform: rotate(1deg);
+        }
+
+        .stat {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat:last-child {
+            margin-bottom: 0;
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 3rem;
+            color: var(--accent);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+        }
+
+        /* MARQUEE */
+        .marquee-section {
+            background: var(--text);
+            color: var(--white);
+            padding: 2rem 0;
+            overflow: hidden;
+            border-top: 3px solid var(--text);
+            border-bottom: 3px solid var(--text);
+        }
+
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            text-transform: uppercase;
+        }
+
+        .marquee-content:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .marquee-item {
+            display: inline-block;
+            margin-right: 4rem;
+        }
+
+        .marquee-item::after {
+            content: '●';
+            margin-left: 4rem;
+            color: var(--accent);
+        }
+
+        /* BENTO ABOUT */
+        .about-section {
+            padding: 4rem 2rem;
+        }
+
+        .section-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 200px);
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .bento-item {
+            border: 3px solid var(--text);
+            padding: 2rem;
+            transition: all 0.1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-item:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0 var(--text);
+        }
+
+        .bento-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .bento-item.tall {
+            grid-row: span 2;
+        }
+
+        .bento-item.wide {
+            grid-column: span 2;
+        }
+
+        .bento-item.accent {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .bento-item.image {
+            padding: 0;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .bento-content h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .bento-content p {
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .big-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 4rem;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .big-number + p {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+        }
+
+        /* SERVICES */
+        .services-section {
+            padding: 4rem 2rem;
+            background: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            border: 3px solid var(--text);
+            padding: 2rem;
+            position: relative;
+            transition: all 0.1s ease;
+            background: var(--bg);
+        }
+
+        .service-card:hover {
+            transform: translate(-6px, -6px);
+            box-shadow: 10px 10px 0 var(--text);
+        }
+
+        .service-number {
+            position: absolute;
+            top: -15px;
+            left: 2rem;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border: 3px solid var(--text);
+        }
+
+        .service-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin: 1rem 0;
+            text-transform: uppercase;
+        }
+
+        .service-card p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .service-arrow {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            color: var(--accent);
+            transform: rotate(-45deg);
+            transition: all 0.1s ease;
+        }
+
+        .service-card:hover .service-arrow {
+            transform: rotate(-45deg) translate(4px, -4px);
+        }
+
+        /* GALLERY */
+        .gallery-section {
+            padding: 4rem 2rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 250px);
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border: 3px solid var(--text);
+            overflow: hidden;
+            transition: all 0.1s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0 var(--text);
+            z-index: 10;
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+        }
+
+        .gallery-item:nth-child(3) {
+            grid-row: span 2;
+        }
+
+        .gallery-item:nth-child(5) {
+            grid-column: span 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-label {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            border: 2px solid var(--text);
+        }
+
+        /* TESTIMONIALS */
+        .testimonials-section {
+            padding: 4rem 2rem;
+            background: var(--text);
+            color: var(--white);
+        }
+
+        .testimonials-section .section-title {
+            color: var(--white);
+        }
+
+        .testimonials-section .section-number {
+            color: var(--accent);
+        }
+
+        .testimonials-stack {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            height: 400px;
+        }
+
+        .testimonial-card {
+            position: absolute;
+            width: 100%;
+            background: var(--white);
+            color: var(--text);
+            border: 3px solid var(--white);
+            padding: 3rem;
+            box-shadow: 8px 8px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .testimonial-card:nth-child(1) {
+            transform: rotate(-1deg);
+            z-index: 3;
+        }
+
+        .testimonial-card:nth-child(2) {
+            transform: rotate(1deg) translate(20px, 20px);
+            z-index: 2;
+        }
+
+        .testimonial-card:nth-child(3) {
+            transform: rotate(-0.5deg) translate(40px, 40px);
+            z-index: 1;
+        }
+
+        .testimonial-quote {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .testimonial-quote::before {
+            content: '"';
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 6rem;
+            font-weight: 700;
+            color: var(--accent);
+            position: absolute;
+            top: -2rem;
+            left: -1rem;
+            line-height: 1;
+        }
+
+        .testimonial-author {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* CONTACT */
+        .contact-section {
+            padding: 4rem 2rem;
+            background: var(--accent);
+            color: var(--white);
+            position: relative;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4rem;
+            background: var(--bg);
+            clip-path: polygon(0 100%, 100% 0, 100% 100%);
+        }
+
+        .contact-section .section-title {
+            color: var(--white);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .contact-info p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: 3px solid var(--text);
+            background: var(--white);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            padding: 1.2rem 2rem;
+            background: var(--white);
+            color: var(--text);
+            border: 3px solid var(--text);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            box-shadow: 4px 4px 0 var(--text);
+        }
+
+        .submit-btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--text);
+        }
+
+        .form-status {
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            border: 2px solid transparent;
+        }
+
+        .form-status.success {
+            background: rgba(132, 204, 22, 0.2);
+            border-color: #84cc16;
+            color: #84cc16;
+        }
+
+        .form-status.error {
+            background: rgba(220, 38, 38, 0.2);
+            border-color: #dc2626;
+            color: #dc2626;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--text);
+            color: var(--white);
+            padding: 3rem 2rem 2rem;
+            border-top: 3px solid var(--text);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+            margin-top: 2rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: repeat(6, 150px);
+            }
+
+            .bento-item.large {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: repeat(4, 200px);
+            }
+
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(5) {
+                grid-column: span 1;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .testimonials-stack {
+                height: 300px;
+            }
+
+            .testimonial-card {
+                padding: 2rem;
+            }
+
+            .testimonial-quote {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero grid-section">
+        <div class="hero-content">
+            <div class="hero-left">
+                <div class="hero-badge">24/7 EMERGENCY</div>
+                <h1 class="hero-title">ADAM & SONS PLUMBERS</h1>
+                <p class="hero-subtitle">Somerset's Emergency Plumbers - Here in 30 Minutes</p>
+                <div class="hero-cta">
+                    <a href="tel:6317108938" class="cta-btn">CALL NOW</a>
+                    <a href="#contact" class="cta-btn secondary">GET QUOTE</a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">20</span>
+                        <span class="stat-label">YEARS</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">SERVICE</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">30</span>
+                        <span class="stat-label">MIN RESPONSE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE SECTION -->
+    <section class="marquee-section">
+        <div class="marquee">
+            <div class="marquee-content">
+                <span class="marquee-item">EMERGENCY REPAIRS</span>
+                <span class="marquee-item">DRAIN CLEANING</span>
+                <span class="marquee-item">WATER HEATERS</span>
+                <span class="marquee-item">BATHROOM REMODELING</span>
+                <span class="marquee-item">SEWER LINES</span>
+                <span class="marquee-item">LICENSED & INSURED</span>
+                <span class="marquee-item">EMERGENCY REPAIRS</span>
+                <span class="marquee-item">DRAIN CLEANING</span>
+                <span class="marquee-item">WATER HEATERS</span>
+                <span class="marquee-item">BATHROOM REMODELING</span>
+                <span class="marquee-item">SEWER LINES</span>
+                <span class="marquee-item">LICENSED & INSURED</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section grid-section">
+        <div class="section-number">01</div>
+        <h2 class="section-title">THREE GENERATIONS OF TRUST</h2>
+        
+        <div class="bento-grid">
+            <div class="bento-item large">
+                <div class="bento-content">
+                    <h3>ESTABLISHED 1987</h3>
+                    <p>Three generations of Adam & Sons have been Somerset's trusted plumbing experts, delivering reliable service with guaranteed upfront pricing and no hidden fees.</p>
+                </div>
+            </div>
+            
+            <div class="bento-item accent">
+                <div class="big-number">100%</div>
+                <p>SATISFACTION GUARANTEE</p>
+            </div>
+            
+            <div class="bento-item">
+                <div class="big-number">30</div>
+                <p>MIN RESPONSE</p>
+            </div>
+            
+            <div class="bento-item image" style="background-image: url('https://images.unsplash.com/photo-1599463698367-11cb72775b67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwxfHxwbHVtYmVyJTIwZml4aW5nJTIwc2lua3xlbnwwfDB8fHwxNzY0OTAyNzk2fDA&ixlib=rb-4.1.0&q=80&w=1080');">
+                <div class="gallery-label">EXPERT WORK</div>
+            </div>
+            
+            <div class="bento-item wide">
+                <div class="bento-content">
+                    <h3>LICENSED & INSURED</h3>
+                    <p>Our certified technicians provide same-day service with transparent pricing.</p>
+                </div>
+            </div>
+            
+            <div class="bento-item accent">
+                <div class="big-number">20+</div>
+                <p>YEARS EXPERIENCE</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services-section grid-section">
+        <div class="section-number">02</div>
+        <h2 class="section-title">OUR SERVICES</h2>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-number">01</div>
+                <h3>24/7 EMERGENCY REPAIRS</h3>
+                <p>Stop water damage before it ruins your home. Our emergency team responds within 30 minutes, day or night.</p>
+                <div class="service-arrow">→</div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-number">02</div>
+                <h3>DRAIN CLEANING & UNCLOGGING</h3>
+                <p>Clear stubborn blockages without damaging pipes using advanced equipment and proven techniques.</p>
+                <div class="service-arrow">→</div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-number">03</div>
+                <h3>WATER HEATER SERVICES</h3>
+                <p>Restore hot water fast with energy-efficient solutions. Installation, repair, and maintenance services.</p>
+                <div class="service-arrow">→</div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-number">04</div>
+                <h3>BATHROOM & KITCHEN REMODELING</h3>
+                <p>Transform your space with modern, leak-proof plumbing installations and beautiful fixtures.</p>
+                <div class="service-arrow">→</div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-number">05</div>
+                <h3>SEWER LINE SERVICES</h3>
+                <p>Prevent costly backups with camera inspections and trenchless repairs. Professional sewer solutions.</p>
+                <div class="service-arrow">→</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery-section grid-section">
+        <div class="section-number">03</div>
+        <h2 class="section-title">OUR WORK</h2>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1599463698367-11cb72775b67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwxfHxwbHVtYmVyJTIwZml4aW5nJTIwc2lua3xlbnwwfDB8fHwxNzY0OTAyNzk2fDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Professional Plumber">
+                <div class="gallery-label">REPAIRS</div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1762418362644-a4daad168fb9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBiYXRocm9vbSUyMHJlbm92YXRpb258ZW58MHwwfHx8MTc2NDkwMjc5Nnww&ixlib=rb-4.1.0&q=80&w=1080" alt="Modern Bathroom">
+                <div class="gallery-label">REMODEL</div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1593955801416-9c9b8452605b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwzfHxwbHVtYmluZyUyMHBpcGVzJTIwY29wcGVyfGVufDB8MHx8fDE3NjQ5MDI3OTd8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Copper Pipes">
+                <div class="gallery-label">PIPING</div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1729986694893-facaf4bce2e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwyfHx3YXRlciUyMGhlYXRlciUyMGluc3RhbGxhdGlvbnxlbnwwfDB8fHwxNzY0OTAyNzk3fDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Water Heater">
+                <div class="gallery-label">WATER HEATER</div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1646592491435-6bc8cb477a04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwyfHxraXRjaGVuJTIwZmF1Y2V0JTIwbW9kZXJufGVufDB8MHx8fDE3NjQ5MDI3OTh8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Modern Faucet">
+                <div class="gallery-label">KITCHEN</div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1760546120487-ccb54df9838c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwyfHxiYXRocm9vbSUyMGZpeHR1cmVzJTIwbHV4dXJ5fGVufDB8MHx8fDE3NjQ5MDI3OTh8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Luxury Bathroom">
+                <div class="gallery-label">LUXURY</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials-section grid-section">
+        <div class="section-number">04</div>
+        <h2 class="section-title">WHAT CUSTOMERS SAY</h2>
+        
+        <div class="testimonials-stack">
+            <div class="testimonial-card">
+                <div class="testimonial-quote">
+                    My kitchen flooded at 11 PM on a Sunday and Adam & Sons was here within 25 minutes! They fixed the burst pipe under my sink and even helped move my wet boxes to safety. The price was exactly what they quoted over the phone - no surprise charges.
+                </div>
+                <div class="testimonial-author">— Maria Rodriguez</div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-quote">
+                    I was worried about the cost of replacing my 15-year-old water heater, but Mike from Adam & Sons showed me how a new energy-efficient model would actually save me money. The installation was clean, fast, and they hauled away the old unit for free.
+                </div>
+                <div class="testimonial-author">— Robert Chen</div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-quote">
+                    After three other plumbers couldn't figure out why our shower had no pressure, Adam & Sons diagnosed the problem in 10 minutes and fixed it that same day. Their technician was incredibly professional and explained everything clearly.
+                </div>
+                <div class="testimonial-author">— Jennifer Walsh</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section grid-section" id="contact">
+        <div class="section-number" style="color: white;">05</div>
+        <h2 class="section-title">GET IN TOUCH</h2>
+        
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>EMERGENCY? CALL NOW!</h3>
+                <p><strong>Phone:</strong> <a href="tel:6317108938">(631) 710-8938</a></p>
+                <p><strong>Email:</strong> <a href="mailto:ralph_farah_2001@hotmail.com">ralph_farah_2001@hotmail.com</a></p>
+                <p><strong>Address:</strong> 155 Hamilton Street, Somerset</p>
+                <p><strong>Response Time:</strong> 30 Minutes or Less</p>
+                <p><strong>Available:</strong> 24/7 Emergency Service</p>
+            </div>
+            
+            <form id="contactForm" class="contact-form">
+                <input type="hidden" name="websiteId" value="6d20233c44182edbd1c3c0dff4f58a89">
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" name="phone" placeholder="Your Phone">
+                </div>
+                <div class="form-group">
+                    <textarea name="message" placeholder="How can we help you?" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+                <div id="formStatus" class="form-status"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>ADAM & SONS</h3>
+                <p>Three generations of trusted plumbing expertise in Somerset.</p>
+                <p>Licensed • Insured • Guaranteed</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>SERVICES</h3>
+                <a href="#services">Emergency Repairs</a>
+                <a href="#services">Drain Cleaning</a>
+                <a href="#services">Water Heaters</a>
+                <a href="#services">Remodeling</a>
+                <a href="#services">Sewer Lines</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>CONTACT</h3>
+                <a href="tel:6317108938">(631) 710-8938</a>
+                <a href="mailto:ralph_farah_2001@hotmail.com">ralph_farah_2001@hotmail.com</a>
+                <p>155 Hamilton Street</p>
+                <p>Somerset</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Adam & Sons Plumbers. All rights reserved. | 20 Years of Trusted Service</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const status = document.getElementById('formStatus');
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Sending...';
+            try {
+                const response = await fetch('https://no-website-finder.onrender.com/api/form-submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        websiteId: this.querySelector('[name="websiteId"]').value,
+                        name: this.querySelector('[name="name"]').value,
+                        email: this.querySelector('[name="email"]').value,
+                        phone: this.querySelector('[name="phone"]').value || '',
+                        message: this.querySelector('[name="message"]').value
+                    })
+                });
+                const data = await response.json();
+                status.textContent = data.success ? '✓ Message sent successfully!' : '✗ Something went wrong';
+                status.className = 'form-status ' + (data.success ? 'success' : 'error');
+                if (data.success) this.reset();
+            } catch (err) {
+                status.textContent = '✗ Failed to send message';
+                status.className = 'form-status error';
+            }
+            btn.disabled = false;
+            btn.textContent = originalText;
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
